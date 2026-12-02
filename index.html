@@ -56,6 +56,7 @@
   .nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface-2); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border: 0; }
   .pill.lime { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+  .c .pill.vis { align-self: flex-start; margin-top: 4px; }
 
   /* hero title */
   .title { font-size: clamp(56px, 15vw, 176px); line-height: .86; letter-spacing: -.055em; font-weight: 800; padding: 28px 4px 6px; overflow-wrap: anywhere; }
@@ -491,7 +492,7 @@
       <h2>Muhammed Zameel</h2>
       <p style="max-width:44ch;font-size:17px">Campaigns that fill tables, apps that hold real users. Thrissur, Kerala, working with brands in Calicut and the UAE.</p>
       <div>
-        <div class="row" style="margin-bottom:8px"><span>Projects delivered</span><b>8 / 8</b></div>
+        <div class="row" style="margin-bottom:8px"><span>Projects delivered</span><b>10 / 10</b></div>
         <div class="bar"><i></i></div>
       </div>
     </div>
@@ -556,7 +557,7 @@
     </div>
 
     <div class="c s3 lime ab-stat"><div class="mono">Roles since 2026</div><div class="num"><span data-to="4" data-dec="0">0</span></div><p>Marketing Lead, Freelance, Agency Contract, Intern</p></div>
-    <div class="c s3 blue ab-stat"><div class="mono">Projects</div><div class="num"><span data-to="8" data-dec="0">0</span></div><p>Marketing case studies and products</p></div>
+    <div class="c s3 blue ab-stat"><div class="mono">Projects</div><div class="num"><span data-to="10" data-dec="0">0</span></div><p>Marketing, web and product projects</p></div>
     <div class="c s3 white ab-stat"><div class="mono">Languages</div><div class="num"><span data-to="4" data-dec="0">0</span></div><p>English, Arabic, Hindi, Malayalam</p></div>
     <div class="c s3 soft ab-stat"><div class="mono">Instagram views</div><div class="num"><span data-to="236" data-dec="0">0</span><small>K</small></div><p>Mandhi Zouk, last 30 days</p></div>
 
@@ -660,6 +661,27 @@
       <div><h3>Daily Carousel Engine</h3><div class="chips"><span class="chip where">Automation</span><span class="chip">Claude</span></div></div>
       <p class="muted">Social content automation that turns one idea into a ready-to-post carousel every day.</p>
       <div class="metric"><b>1/day</b><span>Auto posts</span></div>
+    </article>
+    <article class="item" tabindex="0" role="button" data-p="8" aria-label="Open project overview">
+      <div class="no">09</div>
+      <div class="th"><img src="assets/covers/theotherside.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+      <div><h3>The Other Side</h3><div class="chips"><span class="chip where">My own agency</span><span class="chip">Brand</span><span class="chip">Web</span></div></div>
+      <p class="muted">My storytelling and digital marketing studio: identity, website and social creatives for brands that refuse to look like everybody else.</p>
+      <div class="metric"><b>Live</b><span>Agency site</span></div>
+    </article>
+    <article class="item" tabindex="0" role="button" data-p="9" aria-label="Open project overview">
+      <div class="no">10</div>
+      <div class="th"><img src="assets/covers/navodaya.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+      <div><h3>Navodaya Hospital</h3><div class="chips"><span class="chip where">Hospital website</span><span class="chip">Web</span><span class="chip">Editing setup</span></div></div>
+      <p class="muted">A hospital website with a custom editing setup, so the team can keep content up to date themselves.</p>
+      <div class="metric"><b>Live</b><span>Website</span></div>
+    </article>
+    <article class="item" tabindex="0" role="button" data-p="10" aria-label="Open project overview">
+      <div class="no">11</div>
+      <div class="th"><img src="assets/covers/hue.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+      <div><h3>Hue.</h3><div class="chips"><span class="chip where">Upcoming</span><span class="chip">In development</span></div></div>
+      <p class="muted">A new project in the works. Details and launch coming soon.</p>
+      <div class="metric"><b>Soon</b><span>Launching</span></div>
     </article>
   </section>
 
@@ -768,8 +790,15 @@
       ph: [['Site and booking form', 0, 34], ['Local search', 26, 62], ['Launch', 56, 84], ['Tune', 66, 100]], ticks: ['Wk 1', 'Wk 3', 'Wk 5', 'Wk 7'], now: 90 },
     { n: 'Daily Carousel Engine', where: 'Automation', kind: 'Content automation', tags: ['Claude', 'Social'], sum: 'Social content automation that turns one idea into a ready-to-post carousel every day.',
       res: [['1/day', 'Carousel'], ['Auto', 'Workflow'], ['AI', 'Assisted']], big: [7, '/wk', 'Carousels a week', 0, ''], week: true, cl: 'This week', cv: '7', imgs: ['assets/carousel.svg'], cap: 'Preview mockup of a generated carousel. Send real screenshots and I will swap them in.', tag: 'Prompt to post',
-      ph: [['Prompt design', 0, 32], ['Template system', 20, 52], ['Automation', 46, 80], ['Daily posting', 66, 100]], ticks: ['Mon', 'Wed', 'Fri', 'Sun'], now: 100, lv: true }
+      ph: [['Prompt design', 0, 32], ['Template system', 20, 52], ['Automation', 46, 80], ['Daily posting', 66, 100]], ticks: ['Mon', 'Wed', 'Fri', 'Sun'], now: 100, lv: true },
+    { n: 'The Other Side', where: 'My own agency', kind: 'Digital marketing agency', tags: ['Brand identity', 'Website', 'Social media'], sum: 'My own storytelling and digital marketing studio. Brand identity, a live website with service packages, and social creatives built to make brands impossible to ignore.',
+      res: [['Live', 'Website'], ['Brand', 'Identity'], ['Social', 'Creatives']], imgs: ['assets/tos/post.jpg','assets/tos/site.jpg','assets/tos/logo.jpg'], cap: 'The Other Side: Instagram creative, the live website and the studio logo.', link: 'https://theotherside-studio.netlify.app', linkText: 'Visit website' },
+    { n: 'Navodaya Hospital', where: 'Hospital website', kind: 'Website with custom editing setup', tags: ['Web', 'Custom editing'], sum: 'A hospital website I built with a custom editing setup, so the team can update content themselves.',
+      res: [['Live', 'Website'], ['Custom', 'Editing setup'], ['Hospital', 'Sector']], imgs: [], cap: 'Cover is a placeholder. Send real screenshots and I will swap them in.', link: 'https://navodayahospital.org', linkText: 'Visit website' },
+    { n: 'Hue.', where: 'Upcoming project', kind: 'In development', tags: ['Coming soon'], sum: 'A new project in the works. Details and launch coming soon.',
+      res: [['Soon', 'Launch']], imgs: [], cap: 'Hue. logo. More to be revealed.', up: true }
   ];
+  var COV = ['chaya','mandhi','zeko','smartgold','auditoriumhub','petstore','optimex','carousel','theotherside','navodaya','hue'];
   var CFG = [
     [['hero', 7, 'lime'], ['results', 5, 'soft'], ['gallery', 12], ['roadmap', 7, 'white'], ['chart', 5, 'dark', 'line'], ['date', 6, 'soft'], ['big', 6, 'grey']],
     [['hero', 5, 'blue'], ['chart', 7, 'dark', 'bars'], ['gallery', 12], ['big', 4, 'lime'], ['roadmap', 8, 'white'], ['results', 12, 'soft'], ['date', 12, 'grey']],
@@ -778,7 +807,10 @@
     [['hero', 7, 'blue'], ['big', 5, 'lime'], ['gallery', 12], ['chart', 6, 'white', 'bars'], ['roadmap', 6, 'dark'], ['results', 8, 'soft'], ['date', 4, 'grey']],
     [['hero', 5, 'dark'], ['chart', 4, 'white', 'gauge'], ['big', 3, 'lime'], ['gallery', 12], ['chart', 7, 'blue', 'line'], ['results', 5, 'white'], ['roadmap', 12, 'soft']],
     [['hero', 7, 'white'], ['chart', 5, 'blue', 'funnel'], ['gallery', 12], ['results', 12, 'dark'], ['roadmap', 7, 'lime'], ['date', 5, 'soft'], ['big', 12, 'grey']],
-    [['hero', 6, 'lime'], ['chart', 6, 'dark', 'week'], ['gallery', 12], ['roadmap', 12, 'white'], ['results', 6, 'blue'], ['big', 3, 'soft'], ['date', 3, 'grey']]
+    [['hero', 6, 'lime'], ['chart', 6, 'dark', 'week'], ['gallery', 12], ['roadmap', 12, 'white'], ['results', 6, 'blue'], ['big', 3, 'soft'], ['date', 3, 'grey']],
+    [['hero', 7, 'dark'], ['results', 5, 'lime'], ['gallery', 12]],
+    [['hero', 7, 'blue'], ['results', 5, 'soft'], ['gallery', 12]],
+    [['hero', 12, 'white'], ['gallery', 12]]
   ];
   var ov = document.getElementById('ov'), pv = document.getElementById('pv'), cur = 0, opener = null, timers = [], binders = [];
   var rows = document.querySelectorAll('.item');
@@ -879,14 +911,14 @@
 
   function card(p, spec, i) {
     var t = spec[0], sp = 's' + spec[1], col = spec[2] || '', no = ('0' + (i + 1)).slice(-2);
-    if (t === 'hero') return '<div class="c ' + sp + ' ' + col + '"><button class="x" id="xb" aria-label="Close">\u2715</button><div class="mono">Project ' + no + ' / 08</div><h2>' + p.n + '</h2><div class="sub">' + p.kind + ' \u2022 ' + p.where + '</div><p class="sum">' + p.sum + '</p><div class="tags">' + p.tags.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="prog"><div class="row"><span>Delivery</span><b>100%</b></div><div class="bar"><i></i></div></div></div>';
+    if (t === 'hero') return '<div class="c ' + sp + ' ' + col + '"><button class="x" id="xb" aria-label="Close">\u2715</button><div class="mono">Project ' + no + ' / ' + ('0' + P.length).slice(-2) + '</div><h2>' + p.n + '</h2><div class="sub">' + p.kind + ' \u2022 ' + p.where + '</div><p class="sum">' + p.sum + '</p><div class="tags">' + p.tags.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' + (p.link ? '<a class="pill lime vis" href="' + p.link + '" target="_blank" rel="noopener">' + p.linkText + ' \u2197</a>' : '') + (p.up ? '<div class="prog"><div class="row"><span>Status</span><b>Coming soon</b></div><div class="bar"><i style="width:12%"></i></div></div>' : '<div class="prog"><div class="row"><span>Delivery</span><b>100%</b></div><div class="bar"><i></i></div></div>') + '</div>';
     if (t === 'results') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Key results</div><h3>What it<br>delivered</h3><div class="res">' + p.res.map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div></div>';
     if (t === 'roadmap') return '<div class="c ' + sp + ' ' + col + '"><div class="top"><h3>Project<br>Roadmap</h3><span class="add">' + p.tag + '</span></div><div class="gantt"><div class="now" style="left:' + Math.min(p.now, 99) + '%"></div>' + p.ph.map(function (r, k) { return '<div class="g-row"><div class="g-bar" style="left:' + r[1] + '%;width:' + (r[2] - r[1]) + '%;animation-delay:' + (k * 140) + 'ms"><span>' + r[0] + '</span><em' + ((p.lv && k === 3) ? ' class="live">Live' : '>Done') + '</em></div></div>'; }).join('') + '</div><div class="g-labels">' + p.ticks.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
     if (t === 'chart') return '<div class="c ' + sp + ' ' + col + '"><h3 style="font-weight:500;font-size:22px">' + p.cl + '</h3><div class="sub">' + (spec[3] === 'ring' ? 'Hover a segment' : spec[3] === 'gauge' || spec[3] === 'funnel' || spec[3] === 'week' ? 'Overview' : 'Move your cursor across the chart') + (spec[3] === 'line' || spec[3] === 'bars' ? ' \u2022 illustrative' : '') + '</div>' + chartHTML(p, spec[3]) + '</div>';
     if (t === 'rating') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Play Store rating</div><div class="stars" role="img" aria-label="4.6 out of 5 stars"></div><div class="bigc"><div class="n" style="margin:0"><span data-to="4.6" data-dec="1" data-suf="">0</span><small>/5</small></div></div></div>';
     if (t === 'date') return '<div class="c datep ' + sp + ' ' + col + '"><div class="d">' + no + '</div><div>' + p.where + '</div></div>';
     if (t === 'big') { var b = p.big; return '<div class="c bigc ' + sp + ' ' + col + '"><div class="l"><i><b>\u2605</b></i><span>' + b[2] + '</span></div><div class="n">' + b[4] + '<span data-to="' + b[0] + '" data-dec="' + b[3] + '" data-suf="">0</span><small>' + b[1] + '</small></div></div>'; }
-    if (t === 'gallery') return '<div class="c gal s12 soft"><div class="top"><h3>Project<br>visuals</h3><span class="add">' + (p.imgs.length + 1) + ' images' + '</span></div><div class="gs">' + ['assets/covers/' + ['chaya','mandhi','zeko','smartgold','auditoriumhub','petstore','optimex','carousel'][cur] + '.jpg'].concat(p.imgs).map(function (u, k) { return '<figure class="gi"><img src="' + u + '" alt="' + p.n + ' visual ' + (k + 1) + '" data-lb="1" loading="lazy" decoding="async"></figure>'; }).join('') + '</div><div class="sub">' + p.cap + '</div></div>';
+    if (t === 'gallery') return '<div class="c gal s12 soft"><div class="top"><h3>Project<br>visuals</h3><span class="add">' + (p.imgs.length + 1) + (p.imgs.length ? ' images' : ' image') + '</span></div><div class="gs">' + ['assets/covers/' + COV[cur] + '.jpg'].concat(p.imgs).map(function (u, k) { return '<figure class="gi"><img src="' + u + '" alt="' + p.n + ' visual ' + (k + 1) + '" data-lb="1" loading="lazy" decoding="async"></figure>'; }).join('') + '</div><div class="sub">' + p.cap + '</div></div>';
     return '';
   }
 
@@ -904,8 +936,8 @@
     pv.querySelectorAll('[data-to]').forEach(countUp);
     pv.querySelectorAll('.c').forEach(function (c, k) { c.style.animationDelay = (k * 70) + 'ms'; });
     document.getElementById('xb').onclick = close;
-    document.getElementById('pp').onclick = function () { go((cur + 7) % 8); };
-    document.getElementById('pnx').onclick = function () { go((cur + 1) % 8); };
+    document.getElementById('pp').onclick = function () { go((cur + P.length - 1) % P.length); };
+    document.getElementById('pnx').onclick = function () { go((cur + 1) % P.length); };
     rows.forEach(function (r, k) { r.classList.toggle('sel', k === i); });
     if (window.fxScan) window.fxScan(pv, true);
   }
@@ -1143,7 +1175,7 @@
     document.querySelectorAll('.item').forEach(function (el) {
       el.addEventListener('pointerenter', function () {
         var k = +el.dataset.p; if (warmed[k]) return; warmed[k] = 1;
-        var cov = ['chaya','mandhi','zeko','smartgold','auditoriumhub','petstore','optimex','carousel'][k];
+        var cov = COV[k];
         ['assets/covers/' + cov + '.jpg'].concat(P[k].imgs).forEach(function (u) { var im = new Image(); im.src = u; });
       }, { once: true });
     });
