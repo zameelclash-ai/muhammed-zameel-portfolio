@@ -668,7 +668,7 @@
       <div class="th"><img src="assets/covers/theotherside.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>The Other Side</h3><div class="chips"><span class="chip where">My own agency</span><span class="chip">Brand</span><span class="chip">Web</span></div></div>
       <p class="muted">My storytelling and digital marketing studio: identity, website and social creatives for brands that refuse to look like everybody else.</p>
-      <div class="metric"><b>Live</b><span>Agency site</span></div>
+      <div class="metric"><b>29.3K</b><span>Account views</span></div>
     </article>
     <article class="item" tabindex="0" role="button" data-p="9" aria-label="Open project overview">
       <div class="no">10</div>
@@ -792,8 +792,8 @@
     { n: 'Daily Carousel Engine', where: 'Automation', kind: 'Content automation', tags: ['Claude', 'Social'], sum: 'Social content automation that turns one idea into a ready-to-post carousel every day.',
       res: [['1/day', 'Carousel'], ['Auto', 'Workflow'], ['AI', 'Assisted']], big: [7, '/wk', 'Carousels a week', 0, ''], week: true, cl: 'This week', cv: '7', imgs: ['assets/carousel.svg'], cap: 'Preview mockup of a generated carousel. Send real screenshots and I will swap them in.', tag: 'Prompt to post',
       ph: [['Prompt design', 0, 32], ['Template system', 20, 52], ['Automation', 46, 80], ['Daily posting', 66, 100]], ticks: ['Mon', 'Wed', 'Fri', 'Sun'], now: 100, lv: true },
-    { n: 'The Other Side', where: 'My own agency', kind: 'Digital marketing agency', tags: ['Brand identity', 'Website', 'Social media'], sum: 'My own storytelling and digital marketing studio. Brand identity, a live website with service packages, and social creatives built to make brands impossible to ignore.',
-      res: [['Live', 'Website'], ['Brand', 'Identity'], ['Social', 'Creatives']], imgs: ['assets/tos/post.jpg','assets/tos/site.jpg','assets/tos/logo.jpg'], cap: 'The Other Side: Instagram creative, the live website and the studio logo.', link: 'https://theotherside-studio.netlify.app', linkText: 'Visit website' },
+    { n: 'The Other Side', where: 'My own agency', kind: 'Digital marketing agency', tags: ['Brand identity', 'Website', 'Social media'], sum: 'My own storytelling and digital marketing studio. Brand identity, a live website with service packages, and social creatives built to make brands impossible to ignore. 29K account views and 102 followers in the first 30 days.',
+      res: [['29.3K', 'Account views'], ['102', 'Followers'], ['Live', 'Website']], rl: 'Instagram account', rt: 'Account<br>reach', rows: [['Account views, 30 days', '29,280'], ['Views vs Nov 1', '+100%'], ['Followers', '102'], ['Net followers', '+102']], imgs: ['assets/tos/post.jpg','assets/tos/site-hero.jpg','assets/tos/site-think.jpg','assets/tos/site-manifesto.jpg','assets/tos/account.jpg','assets/tos/logo.jpg'], cap: 'The Other Side: Instagram creative, the live website, account dashboard and studio logo.', link: 'https://theotherside-studio.netlify.app', linkText: 'Visit website' },
     { n: 'Navodaya Hospital', where: 'Hospital website', kind: 'Website with custom editing setup', tags: ['Web', 'Custom editing'], sum: 'A hospital website I built with a custom editing setup, so the team can update content themselves.',
       res: [['Live', 'Website'], ['Custom', 'Editing setup'], ['Hospital', 'Sector']], imgs: [], cap: 'Cover is a placeholder. Send real screenshots and I will swap them in.', link: 'https://navodayahospital.org', linkText: 'Visit website' },
     { n: 'Hue.', where: 'Upcoming project', kind: 'In development', tags: ['Coming soon'], sum: 'A new project in the works. Details and launch coming soon.',
@@ -809,7 +809,7 @@
     [['hero', 5, 'dark'], ['chart', 4, 'white', 'gauge'], ['big', 3, 'lime'], ['gallery', 12], ['chart', 7, 'blue', 'line'], ['results', 5, 'white'], ['roadmap', 12, 'soft']],
     [['hero', 7, 'white'], ['big', 5, 'lime'], ['results', 12, 'dark'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 6, 'lime'], ['chart', 6, 'dark', 'week'], ['gallery', 12], ['roadmap', 12, 'white'], ['results', 6, 'blue'], ['big', 3, 'soft'], ['date', 3, 'grey']],
-    [['hero', 7, 'dark'], ['results', 5, 'lime'], ['gallery', 12]],
+    [['hero', 7, 'dark'], ['results', 5, 'lime'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 7, 'blue'], ['results', 5, 'soft'], ['gallery', 12]],
     [['hero', 12, 'white'], ['gallery', 12]]
   ];
@@ -919,7 +919,7 @@
     if (t === 'rating') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Play Store rating</div><div class="stars" role="img" aria-label="4.6 out of 5 stars"></div><div class="bigc"><div class="n" style="margin:0"><span data-to="4.6" data-dec="1" data-suf="">0</span><small>/5</small></div></div></div>';
     if (t === 'date') return '<div class="c datep ' + sp + ' ' + col + '"><div class="d">' + no + '</div><div>' + p.where + '</div></div>';
     if (t === 'big') { var b = p.big; return '<div class="c bigc ' + sp + ' ' + col + '"><div class="l"><i><b>\u2605</b></i><span>' + b[2] + '</span></div><div class="n">' + b[4] + '<span data-to="' + b[0] + '" data-dec="' + b[3] + '" data-suf="">0</span><small>' + b[1] + '</small></div></div>'; }
-    if (t === 'rows') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Ad insights</div><h3>Reel ad<br>performance</h3><div class="rws">' + p.rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div></div>';
+    if (t === 'rows') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">' + (p.rl || 'Ad insights') + '</div><h3>' + (p.rt || 'Reel ad<br>performance') + '</h3><div class="rws">' + p.rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div></div>';
     if (t === 'gallery') return '<div class="c gal s12 soft"><div class="top"><h3>Project<br>visuals</h3><span class="add">' + (p.imgs.length + 1) + (p.imgs.length ? ' images' : ' image') + '</span></div><div class="gs">' + ['assets/covers/' + COV[cur] + '.jpg'].concat(p.imgs).map(function (u, k) { return '<figure class="gi"><img src="' + u + '" alt="' + p.n + ' visual ' + (k + 1) + '" data-lb="1" loading="lazy" decoding="async"></figure>'; }).join('') + '</div><div class="sub">' + p.cap + '</div></div>';
     return '';
   }
