@@ -15,9 +15,9 @@
     --lime: #d9f56b;
     --lime-ink: #141c10;
     --lime-text: #d9f56b;
-    --blue: #1747d6;
+    --blue: #1f4a34;
     --glow: radial-gradient(120% 80% at 50% 110%, var(--glow-c) 0%, rgba(15, 28, 31, 0) 60%);
-      --lime-rgb: 217 245 107; --blue-rgb: 23 71 214; --ink-rgb: 20 28 16; --grey: #8a9a87; --grey-rgb: 138 154 135;
+      --lime-rgb: 217 245 107; --blue-rgb: 31 74 52; --ink-rgb: 20 28 16; --grey: #8a9a87; --grey-rgb: 138 154 135;
     --me1: #e6ff86; --me2: #cfee5c; --me3: #a9c93a; --glow-c: #7d9a3f;
   }
   @media (prefers-color-scheme: light) {
@@ -54,9 +54,14 @@
   .nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 6px 6px 20px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.18); border-radius: 999px; border: 1px solid var(--line); }
   .nav b { font-weight: 800; letter-spacing: -.02em; }
   .nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface-2); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border: 0; }
-  .pill.lime { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface-2); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 1px 2px rgba(0,0,0,.18); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .2s ease; }
+  .pill:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 5px 12px rgba(0,0,0,.2); }
+  .pill svg { flex: none; }
+  .pill.lime { background: linear-gradient(#e2f982, #cdec58); color: var(--lime-ink); font-weight: 700; border-color: rgba(20,28,16,.18); box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 1px 2px rgba(0,0,0,.25); }
   .rws { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 40px; margin-top: 10px; } .rws div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .rws div:last-child { border-bottom: 0; } .rws b { font-variant-numeric: tabular-nums; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 4px; }
+  .filters .pill[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .item[hidden] { display: none; }
   .c .pill.vis { align-self: flex-start; margin-top: 4px; }
 
   /* hero title */
@@ -156,7 +161,7 @@
   .item:hover, .item:focus-visible, .item.sel { --hl: var(--lime); --wb: var(--lime); --wt: var(--lime-ink); }
   .pre .ch { opacity: 0; }
   .fxin .ch { animation: chin .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 24ms); }
-  @keyframes chin { from { opacity: 0; transform: translate(var(--rx, 0px), var(--ry, .6em)) rotate(var(--rr, 5deg)) scale(.3); filter: blur(10px); } }
+  @keyframes chin { from { opacity: 0; transform: translateY(.4em); } }
   @media (prefers-reduced-motion: reduce) { .pre .ch { opacity: 1; } .fxin .ch { animation: none; } }
 
   #about, #work, #tools, #contact { scroll-margin-top: 84px; }
@@ -280,7 +285,7 @@
   .prog .bar { margin: 0; background: color-mix(in srgb, currentColor 20%, transparent); }
   .prog .bar i { background: currentColor; transform-origin: left; animation: sx 1.2s .3s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes sx { from { transform: scaleX(0); } }
-  .x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #0b1213; color: #f2f6ec; box-shadow: 0 0 0 2px rgba(242,246,236,.25); font-size: 20px; cursor: pointer; display: grid; place-items: center; z-index: 2; }
+  .x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #0b1213; color: #f2f6ec; box-shadow: 0 0 0 1px rgba(242,246,236,.22), 0 2px 6px rgba(0,0,0,.3); cursor: pointer; display: grid; place-items: center; z-index: 2; }
   .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
   .res div { background: color-mix(in srgb, currentColor 12%, transparent); border-radius: 999px; padding: 16px 4px 14px; text-align: center; animation: pop .5s cubic-bezier(.3,1.4,.5,1) both; }
   .res div:nth-child(1) { background: var(--st); color: var(--ink); animation-delay: .1s; }
@@ -339,6 +344,7 @@
   .bigc .l { display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .bigc .l i { width: 40px; height: 40px; border-radius: 50%; background: currentColor; display: grid; place-items: center; font-style: normal; flex: none; }
   .bigc .l i b { color: var(--bg); font-weight: 700; }
+  .bigc .l i svg { display: block; }
   .bigc .n { font-size: clamp(38px, 6vw, 58px); letter-spacing: -.05em; line-height: 1; margin-top: auto; overflow-wrap: anywhere; }
   .bigc .n small { font-size: .45em; opacity: .8; }
   .c.photo { padding: 0; min-height: 170px; border-radius: 32px; }
@@ -378,24 +384,8 @@
   }
 
   /* ===== palettes ===== */
-  :root[data-palette="sunset"] { --bg:#1a0f1e; --surface:#251629; --surface-2:#33203a; --fg:#fff2ec; --muted:#c9aab9; --line:rgba(255,242,236,.12); --lime:#ff8a5b; --lime-ink:#2b0f06; --lime-text:#ff9d75; --blue:#7a3cff; --lime-rgb:255 138 91; --blue-rgb:122 60 255; --ink-rgb:43 15 6; --grey:#a3859a; --grey-rgb:163 133 154; --me1:#ffc2a3; --me2:#ff9a6b; --me3:#e0663a; --glow-c:#a4423a; --b1:rgba(255,138,91,.42); --b2:rgba(122,60,255,.5); --b3:rgba(255,90,150,.3); }
-  @media (prefers-color-scheme: light) { :root[data-palette="sunset"]:not([data-theme="dark"]) { --bg:#fbeee6; --surface:#ffffff; --surface-2:#f6ddd2; --fg:#2a1320; --muted:#7a5a68; --line:rgba(42,19,32,.14); --lime-text:#b3431c; --glow:none; --b1:rgba(255,150,100,.5); --b2:rgba(140,90,255,.3); --b3:rgba(255,110,170,.3); } }
-  :root[data-palette="sunset"][data-theme="light"] { --bg:#fbeee6; --surface:#ffffff; --surface-2:#f6ddd2; --fg:#2a1320; --muted:#7a5a68; --line:rgba(42,19,32,.14); --lime-text:#b3431c; --glow:none; --b1:rgba(255,150,100,.5); --b2:rgba(140,90,255,.3); --b3:rgba(255,110,170,.3); }
-  :root[data-palette="gold"] { --bg:#0d0a06; --surface:#17120a; --surface-2:#241b0e; --fg:#fbf3df; --muted:#b9a982; --line:rgba(251,243,223,.12); --lime:#f5c451; --lime-ink:#2a1d05; --lime-text:#f5c451; --blue:#0f7a63; --lime-rgb:245 196 81; --blue-rgb:15 122 99; --ink-rgb:42 29 5; --grey:#8f8266; --grey-rgb:143 130 102; --me1:#ffe8a3; --me2:#f5c451; --me3:#c48f1f; --glow-c:#7a5a12; --b1:rgba(245,196,81,.4); --b2:rgba(15,122,99,.5); --b3:rgba(190,90,50,.28); }
-  @media (prefers-color-scheme: light) { :root[data-palette="gold"]:not([data-theme="dark"]) { --bg:#f7f0dd; --surface:#fffdf6; --surface-2:#efe3c2; --fg:#241a08; --muted:#7a6a45; --line:rgba(36,26,8,.14); --lime-text:#8a6200; --glow:none; --b1:rgba(245,196,81,.55); --b2:rgba(15,122,99,.28); --b3:rgba(200,110,60,.28); } }
-  :root[data-palette="gold"][data-theme="light"] { --bg:#f7f0dd; --surface:#fffdf6; --surface-2:#efe3c2; --fg:#241a08; --muted:#7a6a45; --line:rgba(36,26,8,.14); --lime-text:#8a6200; --glow:none; --b1:rgba(245,196,81,.55); --b2:rgba(15,122,99,.28); --b3:rgba(200,110,60,.28); }
 
-  .pal { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px;
     background-color: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
-  .pal .sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; position: relative; transition: transform .25s cubic-bezier(.3,1.4,.5,1), border-color .2s; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 8px rgba(0,0,0,.3); }
-  .pal .sw:hover { transform: scale(1.14); }
-  .pal .sw[aria-pressed="true"] { border-color: var(--fg); transform: scale(1.06); }
-  .pal .sw:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-  .pal .sw[data-p="lime"] { background: linear-gradient(135deg, #d9f56b 50%, #1747d6 50%); }
-  .pal .sw[data-p="sunset"] { background: linear-gradient(135deg, #ff8a5b 50%, #7a3cff 50%); }
-  .pal .sw[data-p="gold"] { background: linear-gradient(135deg, #f5c451 50%, #0f7a63 50%); }
-  .pal .lbl { font-size: 12px; font-weight: 600; padding: 0 6px 0 10px; color: var(--fg); letter-spacing: .02em; }
-  @media (max-width: 520px) { .pal .lbl { display: none; } .pal .sw { width: 30px; height: 30px; } }
 
   /* ===== motion ===== */
   .sp { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 80; background: var(--lime); transform-origin: left; transform: scaleX(0); pointer-events: none; }
@@ -410,22 +400,17 @@
   @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
   .cue.hide { opacity: 0; }
 
-  html.rv-on .rv { opacity: 0; translate: var(--rx, 0px) var(--ry, 48px); rotate: var(--rr, 0deg); scale: .8; filter: blur(8px);
-    transition: opacity .9s ease var(--rd, 0ms), translate 1.15s cubic-bezier(.2,.9,.2,1) var(--rd, 0ms), rotate 1.15s cubic-bezier(.2,.9,.2,1) var(--rd, 0ms), scale 1.15s cubic-bezier(.2,.9,.2,1) var(--rd, 0ms), filter .9s ease var(--rd, 0ms); }
-  html.rv-on .rv.in { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; filter: none; }
+  html.rv-on .rv { opacity: 0; translate: 0 28px;
+    transition: opacity .8s ease var(--rd, 0ms), translate .9s cubic-bezier(.2,.8,.2,1) var(--rd, 0ms); }
+  html.rv-on .rv.in { opacity: 1; translate: 0 0; }
   .title { position: relative; z-index: 6; pointer-events: none; }
-  @keyframes chin2 { from { opacity: 0; transform: translateY(.6em) rotate(5deg); } }
+  @keyframes chin2 { from { opacity: 0; transform: translateY(.4em); } }
   .title.fxin .ch { animation-name: chin2; }
 
   .pop-in > span { animation: pop .55s cubic-bezier(.3,1.4,.5,1) backwards; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
   html.rv-on .chart:not(.seen) .hl { stroke-dashoffset: 1; }
   .chart .hl { stroke-dasharray: 1; }
   .chart.seen .hl { animation: dr 1.8s .3s ease backwards; }
-  .lime-card { background-image: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 50%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: sheen 7s ease-in-out infinite; }
-  @keyframes sheen { from { background-position: 130% 0; } to { background-position: -130% 0; } }
-  .pill.lime { position: relative; overflow: hidden; }
-  .pill.lime::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%); transform: translateX(-120%); animation: shine 3.6s ease-in-out infinite; }
-  @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   .item .no { display: inline-block; transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
   .item:hover .no { transform: translateX(8px) scale(1.12); }
   .th img { scale: 1.06; will-change: translate; }
@@ -449,7 +434,7 @@
 
   /* 3D card tilt (fine pointers only) */
   @media (hover: hover) and (pointer: fine) {
-    .tilt { transform-style: preserve-3d; will-change: transform; }
+    .tilt { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   }
 
   /* nav scrollspy, press feedback, tag pop-in */
@@ -467,7 +452,7 @@
   .totop { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 44; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.25); opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity .3s, translate .3s, background .2s; }
   .totop.show { opacity: 1; translate: 0 0; pointer-events: auto; }
   .totop:hover { background: var(--lime); color: var(--lime-ink); }
-  @media (max-width: 760px) { .dock { display: flex; } .totop { display: none; } .pal { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 12px; } body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 760px) { .dock { display: flex; } .totop { display: none; } body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
   @media (prefers-reduced-motion: reduce) { .dock, .totop { transition: none; } html.rv-on .rv.in .pills span, html.rv-on .rv.in .tools span, html.rv-on .rv.in .tag, html.rv-on .rv.in .tags span { animation: none; } }
 </style>
 
@@ -491,7 +476,7 @@
     <div class="card lime-card profile">
       <div class="meta"><span class="tag">Performance Marketer</span><span class="tag">Full-Stack Developer</span></div>
       <h2>Muhammed Zameel</h2>
-      <p style="max-width:44ch;font-size:17px">Campaigns that fill tables, apps that hold real users. Thrissur, Kerala, working with brands in Calicut and the UAE.</p>
+      <p style="max-width:44ch;font-size:17px">I run Meta Ads and video campaigns for local businesses, and I build the websites and apps behind them. Based in Thrissur, Kerala, working with brands in Calicut and the UAE.</p>
       <div>
         <div class="row" style="margin-bottom:8px"><span>Projects delivered</span><b>10 / 10</b></div>
         <div class="bar"><i></i></div>
@@ -603,81 +588,87 @@
 
   <div class="section-head" id="work">
     <h2>Projects</h2>
-    <p>Marketing case studies and products. Tap any project to open its overview.</p>
+    <p>Marketing campaigns, websites and apps I have worked on. Tap a project to see what I did and the results.</p>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter projects">
+    <button class="pill" data-f="all" aria-pressed="true">All projects</button>
+    <button class="pill" data-f="m" aria-pressed="false">Marketing</button>
+    <button class="pill" data-f="w" aria-pressed="false">Websites and apps</button>
   </div>
 
   <section class="work">
-    <article class="item" tabindex="0" role="button" data-p="0" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="0" data-cat="m" aria-label="Open project overview">
       <div class="no">01</div>
       <div class="th"><img src="assets/covers/chaya.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Chaya Restaurant</h3><div class="chips"><span class="chip where">Victox Freelance Agency, Calicut</span><span class="chip">Video</span><span class="chip">Social</span></div></div>
       <p class="muted">Video and social campaigns built around storytelling, lifting engagement and bringing people through the door.</p>
       <div class="metric"><b>+40%</b><span>Footfall</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="1" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="1" data-cat="m" aria-label="Open project overview">
       <div class="no">02</div>
       <div class="th"><img src="assets/covers/mandhi.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Mandhi Zouk</h3><div class="chips"><span class="chip where">Victox Freelance Agency, Calicut</span><span class="chip">Meta Ads</span><span class="chip">Analytics</span></div></div>
       <p class="muted">Multi-channel performance campaign with full analytics reporting and tight audience targeting.</p>
       <div class="metric"><b>236K</b><span>IG views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="2" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="2" data-cat="w" aria-label="Open project overview">
       <div class="no">03</div>
       <div class="th"><img src="assets/covers/zeko.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>ZEKO</h3><div class="chips"><span class="chip where">UAE</span><span class="chip">Web</span><span class="chip">Branding</span></div></div>
       <p class="muted">Premium painting and construction solutions brand with a clean product catalog across four categories.</p>
       <div class="metric"><b>100%</b><span>Responsive</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="3" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="3" data-cat="w" aria-label="Open project overview">
       <div class="no">04</div>
       <div class="th"><img src="assets/covers/smartgold.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Smart Gold</h3><div class="chips"><span class="chip where">Android app</span><span class="chip">Live rates</span></div></div>
       <p class="muted">Real-time gold tracking with 1-second live updates, charts, alerts and portfolio tracking.</p>
       <div class="metric"><b>2K+</b><span>Installs</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="4" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="4" data-cat="w" aria-label="Open project overview">
       <div class="no">05</div>
       <div class="th"><img src="assets/covers/auditoriumhub.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>AuditoriumHub</h3><div class="chips"><span class="chip where">Marketplace</span><span class="chip">Full-stack</span></div></div>
       <p class="muted">Venue booking platform connecting organisers with auditoriums, payments included.</p>
       <div class="metric"><b>₹50L+</b><span>Transactions</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="5" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="5" data-cat="w" aria-label="Open project overview">
       <div class="no">06</div>
       <div class="th"><img src="assets/covers/petstore.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
-      <div><h3>Shopify Pet Store</h3><div class="chips"><span class="chip where">E-commerce</span><span class="chip">Shopify</span></div></div>
-      <p class="muted">Conversion-focused store with a tuned funnel and paid acquisition behind it.</p>
-      <div class="metric"><b>$30K+</b><span>Per month</span></div>
+      <div><h3>I Love My Pet Store</h3><div class="chips"><span class="chip where">Shopify store, Australia</span><span class="chip">Shopify</span><span class="chip">Instagram</span></div></div>
+      <p class="muted">A Shopify store for dog and cat products, shipping across Australia, with offers, collections and an Instagram reels channel.</p>
+      <div class="metric"><b>647</b><span>IG followers</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="6" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="6" data-cat="m" aria-label="Open project overview">
       <div class="no">07</div>
       <div class="th"><img src="assets/covers/optimex.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Optimex Opticals</h3><div class="chips"><span class="chip where">Local business</span><span class="chip">Meta Ads</span><span class="chip">Video</span></div></div>
       <p class="muted">A Meta ad behind a customer testimonial reel for an optical store: 39.8K views, 38.5K reach and 362 interactions.</p>
       <div class="metric"><b>39.8K</b><span>Reel ad views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="7" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="7" data-cat="w" aria-label="Open project overview">
       <div class="no">08</div>
       <div class="th"><img src="assets/covers/carousel.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
-      <div><h3>Daily Carousel Engine</h3><div class="chips"><span class="chip where">Automation</span><span class="chip">Claude</span></div></div>
-      <p class="muted">Social content automation that turns one idea into a ready-to-post carousel every day.</p>
+      <div><h3>Daily Poster Automation</h3><div class="chips"><span class="chip where">Optimex Opticals</span><span class="chip">Automation</span><span class="chip">Claude</span></div></div>
+      <p class="muted">An automated system that turns an eye-health idea into a branded poster or carousel every day for Optimex Opticals.</p>
       <div class="metric"><b>1/day</b><span>Auto posts</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="8" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="8" data-cat="m" aria-label="Open project overview">
       <div class="no">09</div>
       <div class="th"><img src="assets/covers/theotherside.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>The Other Side</h3><div class="chips"><span class="chip where">My own agency</span><span class="chip">Brand</span><span class="chip">Web</span></div></div>
       <p class="muted">My storytelling and digital marketing studio: identity, website and social creatives for brands that refuse to look like everybody else.</p>
       <div class="metric"><b>29.3K</b><span>Account views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="9" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="9" data-cat="w" aria-label="Open project overview">
       <div class="no">10</div>
       <div class="th"><img src="assets/covers/navodaya.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
-      <div><h3>Navodaya Hospital</h3><div class="chips"><span class="chip where">Hospital website</span><span class="chip">Web</span><span class="chip">Editing setup</span></div></div>
-      <p class="muted">A hospital website with a custom editing setup, so the team can keep content up to date themselves.</p>
+      <div><h3>Navodaya Hospital</h3><div class="chips"><span class="chip where">Pazhayannur</span><span class="chip">Web</span><span class="chip">WhatsApp booking</span></div></div>
+      <p class="muted">Hospital website with four-step WhatsApp appointment booking and a custom editing setup the team runs themselves.</p>
       <div class="metric"><b>Live</b><span>Website</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="10" aria-label="Open project overview">
+    <article class="item" tabindex="0" role="button" data-p="10" data-cat="u" aria-label="Open project overview">
       <div class="no">11</div>
       <div class="th"><img src="assets/covers/hue.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Hue.</h3><div class="chips"><span class="chip where">Upcoming</span><span class="chip">In development</span></div></div>
@@ -714,7 +705,6 @@
   <footer>Muhammed Zameel, Thrissur, Kerala</footer>
 </div>
 
-<div class="pal" id="pal" role="group" aria-label="Colour theme"><span class="lbl">Theme</span><button class="sw" data-p="lime" aria-label="Lime and blue" aria-pressed="true"></button><button class="sw" data-p="sunset" aria-label="Sunset coral and violet" aria-pressed="false"></button><button class="sw" data-p="gold" aria-label="Black and gold" aria-pressed="false"></button></div>
 <div class="lb" id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Project overview"><div class="pv" id="pv"></div></div>
 
@@ -767,6 +757,19 @@
 })();
 </script>
 <script>
+(function () {
+  /* project filter */
+  var box = document.getElementById('filters'); if (!box) return;
+  var items = [].slice.call(document.querySelectorAll('.work > .item'));
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-f]'); if (!b) return;
+    [].slice.call(box.children).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var f = b.dataset.f;
+    items.forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
+  });
+})();
+</script>
+<script>
   var P = [
     { n: 'Chaya Restaurant', where: 'Victox Freelance Agency, Calicut', kind: 'Restaurant marketing', tags: ['Video', 'Social media'], sum: 'Video and social campaigns built around storytelling, lifting engagement and bringing people through the door.',
       res: [['+40%', 'Footfall'], ['214K', 'IG views'], ['Video', 'Format']], big: [40, '%', 'Footfall growth', 0, '+'], series: [18, 24, 22, 30, 36, 34, 48, 58, 66, 80], cl: 'Footfall', cv: '+40%', imgs: ['assets/chaya-1.jpg','assets/chaya-2.jpg','assets/chaya-3.jpg'], cap: 'Instagram profile and insights from the campaign window, Feb 14 to Mar 15.', tag: 'Concept to footfall',
@@ -783,19 +786,18 @@
     { n: 'AuditoriumHub', where: 'Marketplace platform', kind: 'Full-stack product', tags: ['Bookings', 'Payments'], sum: 'Venue booking platform connecting organisers with auditoriums, payments included.',
       res: [['1.2K+', 'Venues'], ['\u20B950L+', 'Volume'], ['Live', 'Bookings']], big: [1.2, 'K+', 'Venues listed', 1, ''], series: [8, 12, 18, 26, 34, 44, 56, 66, 78, 100], cl: 'Venue growth', cv: '1.2K+', imgs: ['assets/auditoriumhub.svg'], cap: 'Preview mockup of the booking flow. Send real screenshots and I will swap them in.', tag: 'Onboarding to scale',
       ph: [['Venue onboarding', 0, 30], ['Booking flow', 22, 54], ['Payments', 46, 80], ['Scale', 66, 100]], ticks: ['Q1', 'Q2', 'Q3', 'Q4'], now: 100, lv: true },
-    { n: 'Shopify Pet Store', where: 'E-commerce', kind: 'Store and paid growth', tags: ['Shopify', 'Ads'], sum: 'Conversion-focused store with a tuned funnel and paid acquisition behind it.',
-      res: [['$30K+', 'Monthly'], ['3.2%', 'Conversion'], ['Paid', 'Traffic']], big: [30, 'K+', 'Dollars a month', 0, '$'], series: [14, 20, 26, 40, 38, 54, 62, 70, 82, 100], cl: 'Monthly revenue', cv: '$30K+', imgs: ['assets/petstore.svg'], cap: 'Preview mockup of the storefront. Send real screenshots and I will swap them in.', tag: 'Setup to scale', gauge: 3.2,
-      ph: [['Store setup', 0, 32], ['Funnel and CRO', 18, 52], ['Paid ads', 44, 82], ['Scale', 68, 100]], ticks: ['M1', 'M2', 'M3', 'M4', 'M5'], now: 100, lv: true },
+    { n: 'I Love My Pet Store', where: 'Shopify store, Australia', kind: 'Shopify store and Instagram', tags: ['Shopify', 'Instagram', 'E-commerce'], sum: 'A Shopify store for dog and cat products that ships across Australia. Category collections, a welcome code, multi-buy offers, a premium range and trust badges, with an Instagram reels channel feeding it.',
+      res: [['10%', 'Welcome offer'], ['647', 'IG followers'], ['1.8K', 'Top reel views']], big: [647, '', 'Instagram followers', 0, ''], rl: 'Store and channel', rt: 'Store<br>details', rows: [['Ships to', 'Australia'], ['Returns', '30 days'], ['Welcome offer', '10% off first order'], ['Multi-buy offer', 'Buy 2 save 5%, buy 3 save 10%'], ['Instagram followers', '647'], ['Top reel views', '1,831']], imgs: ['assets/petstore/home.jpg','assets/petstore/summer.jpg','assets/petstore/premium.jpg','assets/petstore/offers.jpg','assets/petstore/instagram.jpg','assets/petstore/reels.jpg'], cap: 'Storefront home, summer collection, premium range and offers, plus the Instagram profile and reels.', link: 'https://ilovemypetsstoreco.myshopify.com', linkText: 'Visit store' },
     { n: 'Optimex Opticals', where: 'Local business', kind: 'Meta Ads, testimonial video', tags: ['Meta Ads', 'Video', 'Instagram'], sum: 'A Meta ad behind a customer testimonial reel for an optical store: 39.8K views and 38.5K reach, with 362 interactions.',
       res: [['39.8K', 'Reel ad views'], ['38.5K', 'Reach'], ['362', 'Interactions']], big: [39.8, 'K', 'Meta ad reel views', 1, ''], imgs: ['assets/optimex/insights.jpg','assets/optimex/dashboard.jpg','assets/optimex/reels.jpg'], cap: 'Instagram insights for the ad (39,794 views, 38,454 reach), the account dashboard (40,979 views in 30 days) and the testimonial reel.',
       rows: [['Views', '39,794'], ['Reach', '38,454'], ['Interactions', '362'], ['Likes', '319'], ['Shares', '36'], ['Comments', '1'], ['Profile activity', '16']] },
-    { n: 'Daily Carousel Engine', where: 'Automation', kind: 'Content automation', tags: ['Claude', 'Social'], sum: 'Social content automation that turns one idea into a ready-to-post carousel every day.',
-      res: [['1/day', 'Carousel'], ['Auto', 'Workflow'], ['AI', 'Assisted']], big: [7, '/wk', 'Carousels a week', 0, ''], week: true, cl: 'This week', cv: '7', imgs: ['assets/carousel.svg'], cap: 'Preview mockup of a generated carousel. Send real screenshots and I will swap them in.', tag: 'Prompt to post',
+    { n: 'Daily Poster Automation', where: 'Optimex Opticals', kind: 'Content automation', tags: ['Claude', 'Social', 'Automation'], sum: 'An automated daily content system for Optimex Opticals. Each day it turns an eye-health idea into a branded poster or swipe carousel, all in one consistent template.',
+      res: [['1/day', 'Carousel'], ['Auto', 'Workflow'], ['AI', 'Assisted']], big: [7, '/wk', 'Carousels a week', 0, ''], week: true, cl: 'This week', cv: '7', imgs: ['assets/posters/grid-a.jpg','assets/posters/strip.jpg','assets/posters/grid-b.jpg'], cap: 'Daily posters made for Optimex Opticals: eye-health tips, myth or fact, and swipe carousels in one brand template.', tag: 'Prompt to post',
       ph: [['Prompt design', 0, 32], ['Template system', 20, 52], ['Automation', 46, 80], ['Daily posting', 66, 100]], ticks: ['Mon', 'Wed', 'Fri', 'Sun'], now: 100, lv: true },
     { n: 'The Other Side', where: 'My own agency', kind: 'Digital marketing agency', tags: ['Brand identity', 'Website', 'Social media'], sum: 'My own storytelling and digital marketing studio. Brand identity, a live website with service packages, and social creatives built to make brands impossible to ignore. 29K account views and 102 followers in the first 30 days.',
       res: [['29.3K', 'Account views'], ['102', 'Followers'], ['Live', 'Website']], rl: 'Instagram account', rt: 'Account<br>reach', rows: [['Account views, 30 days', '29,280'], ['Views vs Nov 1', '+100%'], ['Followers', '102'], ['Net followers', '+102']], imgs: ['assets/tos/post.jpg','assets/tos/site-hero.jpg','assets/tos/site-think.jpg','assets/tos/site-manifesto.jpg','assets/tos/account.jpg','assets/tos/logo.jpg'], cap: 'The Other Side: Instagram creative, the live website, account dashboard and studio logo.', link: 'https://theotherside-studio.netlify.app', linkText: 'Visit website' },
-    { n: 'Navodaya Hospital', where: 'Hospital website', kind: 'Website with custom editing setup', tags: ['Web', 'Custom editing'], sum: 'A hospital website I built with a custom editing setup, so the team can update content themselves.',
-      res: [['Live', 'Website'], ['Custom', 'Editing setup'], ['Hospital', 'Sector']], imgs: [], cap: 'Cover is a placeholder. Send real screenshots and I will swap them in.', link: 'https://navodayahospital.org', linkText: 'Visit website' },
+    { n: 'Navodaya Hospital', where: 'Pazhayannur', kind: 'Hospital website, WhatsApp booking', tags: ['Web', 'WhatsApp booking', 'Custom editing'], sum: 'Website for Navodaya Hospital and Research Centre in Pazhayannur. A four-step appointment flow confirmed by the reception team on WhatsApp, department and service pages, and a custom editing setup so the team can update content themselves.',
+      res: [['WhatsApp', 'Booking'], ['4 steps', 'To book a visit'], ['Custom', 'Editing setup']], rl: 'What is on the site', rt: 'Site<br>features', rows: [['Appointment booking', 'WhatsApp'], ['Booking steps', '4'], ['Services pages', 'Lab, imaging, pharmacy'], ['Content editing', 'Custom setup']], imgs: ['assets/navodaya/home.jpg','assets/navodaya/booking.jpg','assets/navodaya/services.jpg'], cap: 'Home page, the booking flow (department, date and time) and the services list on navodayahospital.org.', link: 'https://navodayahospital.org', linkText: 'Visit website' },
     { n: 'Hue.', where: 'Upcoming project', kind: 'In development', tags: ['Coming soon'], sum: 'A new project in the works. Details and launch coming soon.',
       res: [['Soon', 'Launch']], imgs: [], cap: 'Hue. logo. More to be revealed.', up: true }
   ];
@@ -806,11 +808,11 @@
     [['hero', 8, 'dark'], ['date', 4, 'lime'], ['gallery', 12], ['chart', 5, 'white', 'ring'], ['results', 7, 'blue'], ['roadmap', 12, 'soft'], ['big', 12, 'lime']],
     [['hero', 6, 'lime'], ['chart', 6, 'dark', 'line'], ['gallery', 12], ['roadmap', 12, 'white'], ['rating', 4, 'blue'], ['results', 8, 'soft']],
     [['hero', 7, 'blue'], ['big', 5, 'lime'], ['gallery', 12], ['chart', 6, 'white', 'bars'], ['roadmap', 6, 'dark'], ['results', 8, 'soft'], ['date', 4, 'grey']],
-    [['hero', 5, 'dark'], ['chart', 4, 'white', 'gauge'], ['big', 3, 'lime'], ['gallery', 12], ['chart', 7, 'blue', 'line'], ['results', 5, 'white'], ['roadmap', 12, 'soft']],
+    [['hero', 7, 'dark'], ['big', 5, 'lime'], ['results', 12, 'white'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 7, 'white'], ['big', 5, 'lime'], ['results', 12, 'dark'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 6, 'lime'], ['chart', 6, 'dark', 'week'], ['gallery', 12], ['roadmap', 12, 'white'], ['results', 6, 'blue'], ['big', 3, 'soft'], ['date', 3, 'grey']],
     [['hero', 7, 'dark'], ['results', 5, 'lime'], ['rows', 12, 'soft'], ['gallery', 12]],
-    [['hero', 7, 'blue'], ['results', 5, 'soft'], ['gallery', 12]],
+    [['hero', 7, 'blue'], ['results', 5, 'soft'], ['rows', 12, 'white'], ['gallery', 12]],
     [['hero', 12, 'white'], ['gallery', 12]]
   ];
   var ov = document.getElementById('ov'), pv = document.getElementById('pv'), cur = 0, opener = null, timers = [], binders = [];
@@ -910,15 +912,22 @@
     host.addEventListener('pointerleave', function () { set(-1); });
   }
 
+  var IC = {
+    x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+    next: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    out: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+    up: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'
+  };
   function card(p, spec, i) {
     var t = spec[0], sp = 's' + spec[1], col = spec[2] || '', no = ('0' + (i + 1)).slice(-2);
-    if (t === 'hero') return '<div class="c ' + sp + ' ' + col + '"><button class="x" id="xb" aria-label="Close">\u2715</button><div class="mono">Project ' + no + ' / ' + ('0' + P.length).slice(-2) + '</div><h2>' + p.n + '</h2><div class="sub">' + p.kind + ' \u2022 ' + p.where + '</div><p class="sum">' + p.sum + '</p><div class="tags">' + p.tags.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' + (p.link ? '<a class="pill lime vis" href="' + p.link + '" target="_blank" rel="noopener">' + p.linkText + ' \u2197</a>' : '') + (p.up ? '<div class="prog"><div class="row"><span>Status</span><b>Coming soon</b></div><div class="bar"><i style="width:12%"></i></div></div>' : '<div class="prog"><div class="row"><span>Delivery</span><b>100%</b></div><div class="bar"><i></i></div></div>') + '</div>';
+    if (t === 'hero') return '<div class="c ' + sp + ' ' + col + '"><button class="x" id="xb" aria-label="Close">' + IC.x + '</button><div class="mono">Project ' + no + ' / ' + ('0' + P.length).slice(-2) + '</div><h2>' + p.n + '</h2><div class="sub">' + p.kind + ' \u2022 ' + p.where + '</div><p class="sum">' + p.sum + '</p><div class="tags">' + p.tags.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' + (p.link ? '<a class="pill lime vis" href="' + p.link + '" target="_blank" rel="noopener">' + p.linkText + IC.out + '</a>' : '') + (p.up ? '<div class="prog"><div class="row"><span>Status</span><b>Coming soon</b></div><div class="bar"><i style="width:12%"></i></div></div>' : '<div class="prog"><div class="row"><span>Delivery</span><b>100%</b></div><div class="bar"><i></i></div></div>') + '</div>';
     if (t === 'results') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Key results</div><h3>What it<br>delivered</h3><div class="res">' + p.res.map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div></div>';
     if (t === 'roadmap') return '<div class="c ' + sp + ' ' + col + '"><div class="top"><h3>Project<br>Roadmap</h3><span class="add">' + p.tag + '</span></div><div class="gantt"><div class="now" style="left:' + Math.min(p.now, 99) + '%"></div>' + p.ph.map(function (r, k) { return '<div class="g-row"><div class="g-bar" style="left:' + r[1] + '%;width:' + (r[2] - r[1]) + '%;animation-delay:' + (k * 140) + 'ms"><span>' + r[0] + '</span><em' + ((p.lv && k === 3) ? ' class="live">Live' : '>Done') + '</em></div></div>'; }).join('') + '</div><div class="g-labels">' + p.ticks.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
     if (t === 'chart') return '<div class="c ' + sp + ' ' + col + '"><h3 style="font-weight:500;font-size:22px">' + p.cl + '</h3><div class="sub">' + (spec[3] === 'ring' ? 'Hover a segment' : spec[3] === 'gauge' || spec[3] === 'funnel' || spec[3] === 'week' ? 'Overview' : 'Move your cursor across the chart') + (spec[3] === 'line' || spec[3] === 'bars' ? ' \u2022 illustrative' : '') + '</div>' + chartHTML(p, spec[3]) + '</div>';
     if (t === 'rating') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Play Store rating</div><div class="stars" role="img" aria-label="4.6 out of 5 stars"></div><div class="bigc"><div class="n" style="margin:0"><span data-to="4.6" data-dec="1" data-suf="">0</span><small>/5</small></div></div></div>';
     if (t === 'date') return '<div class="c datep ' + sp + ' ' + col + '"><div class="d">' + no + '</div><div>' + p.where + '</div></div>';
-    if (t === 'big') { var b = p.big; return '<div class="c bigc ' + sp + ' ' + col + '"><div class="l"><i><b>\u2605</b></i><span>' + b[2] + '</span></div><div class="n">' + b[4] + '<span data-to="' + b[0] + '" data-dec="' + b[3] + '" data-suf="">0</span><small>' + b[1] + '</small></div></div>'; }
+    if (t === 'big') { var b = p.big; return '<div class="c bigc ' + sp + ' ' + col + '"><div class="l"><i>' + IC.up + '</i><span>' + b[2] + '</span></div><div class="n">' + b[4] + '<span data-to="' + b[0] + '" data-dec="' + b[3] + '" data-suf="">0</span><small>' + b[1] + '</small></div></div>'; }
     if (t === 'rows') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">' + (p.rl || 'Ad insights') + '</div><h3>' + (p.rt || 'Reel ad<br>performance') + '</h3><div class="rws">' + p.rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div></div>';
     if (t === 'gallery') return '<div class="c gal s12 soft"><div class="top"><h3>Project<br>visuals</h3><span class="add">' + (p.imgs.length + 1) + (p.imgs.length ? ' images' : ' image') + '</span></div><div class="gs">' + ['assets/covers/' + COV[cur] + '.jpg'].concat(p.imgs).map(function (u, k) { return '<figure class="gi"><img src="' + u + '" alt="' + p.n + ' visual ' + (k + 1) + '" data-lb="1" loading="lazy" decoding="async"></figure>'; }).join('') + '</div><div class="sub">' + p.cap + '</div></div>';
     return '';
@@ -933,7 +942,7 @@
     timers.forEach(clearInterval); timers = []; binders = [];
     var p = P[i];
     pv.innerHTML = CFG[i].map(function (c) { return card(p, c, i); }).join('') +
-      '<div class="pn"><button class="pill" id="pp">\u2190 Prev</button><button class="pill lime" id="pnx">Next project \u2192</button></div>';
+      '<div class="pn"><button class="pill" id="pp">' + IC.prev + 'Prev</button><button class="pill lime" id="pnx">Next project' + IC.next + '</button></div>';
     pv.querySelectorAll('.chwrap[data-b]').forEach(function (h) { binders[+h.dataset.b](h); });
     pv.querySelectorAll('[data-to]').forEach(countUp);
     pv.querySelectorAll('.c').forEach(function (c, k) { c.style.animationDelay = (k * 70) + 'ms'; });
@@ -1051,17 +1060,6 @@
     document.querySelectorAll('.ab-grid [data-to]').forEach(function (el) { io2.observe(el); });
   })();
   (function () {
-    var root = document.documentElement, pal = document.getElementById('pal'), KEY = 'zm-palette';
-    function apply(p, save) {
-      if (p === 'lime') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', p);
-      pal.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === p ? 'true' : 'false'); });
-      if (save) { try { localStorage.setItem(KEY, p); } catch (e) {} }
-    }
-    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'sunset' || saved === 'gold') apply(saved, false);
-    pal.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.sw'); if (b) apply(b.dataset.p, true); });
-  })();
-  (function () {
     var html = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bar = document.getElementById('sp'), cue = document.getElementById('cue'), cur = document.getElementById('cur');
     var i;
@@ -1076,17 +1074,12 @@
           var el = en.target; io3.unobserve(el);
           el.classList.add('in'); el.classList.add('seen');
           el.querySelectorAll('.tools, .pills, .meta').forEach(function (c) { c.classList.add('pop-in'); });
-          setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.style.removeProperty('--rr'); el.removeAttribute('data-d'); }, 1900);
+          setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd');  }, 1900);
         });
       }, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
       document.querySelectorAll(sel).forEach(function (el) {
         var p = el.parentElement, n = count.get(p) || 0; count.set(p, n + 1);
         el.classList.add('rv'); el.style.setProperty('--rd', (Math.min(n, 5) * 90) + 'ms');
-        var R = function (m) { return (Math.random() * 2 - 1) * m; }, mode = el.classList.contains('item') ? (n % 2 ? 'r' : 'l') : (n % 3 === 2 ? 'z' : 'u');
-        el.setAttribute('data-d', mode);
-        el.style.setProperty('--rx', (mode === 'l' ? -180 + R(30) : mode === 'r' ? 180 + R(30) : R(mode === 'z' ? 150 : 60)).toFixed(0) + 'px');
-        el.style.setProperty('--ry', (mode === 'z' ? R(120) : mode === 'u' ? 90 + Math.random() * 70 : R(30)).toFixed(0) + 'px');
-        el.style.setProperty('--rr', (R(mode === 'z' ? 12 : 7)).toFixed(1) + 'deg');
         io3.observe(el);
       });
     } else {
@@ -1096,39 +1089,15 @@
 
     /* scroll-linked: progress, parallax, marquee speed */
     var title = document.querySelector('.title'), meImg = document.querySelector('.me img'), thumbs = [].slice.call(document.querySelectorAll('.th img')), tracks = [].slice.call(document.querySelectorAll('.marq .track'));
-    var groups = [].slice.call(document.querySelectorAll('.section-head h2')).map(function (h) { return { el: h, letters: [], vecs: null }; });
     var leavers = [].slice.call(document.querySelectorAll('.ab-grid > *, .work > .item, .tk-grid > *, .contact'));
-    function seed(g) {
-      g.letters = [].slice.call(g.el.querySelectorAll('.ch')); var n = g.letters.length, R = function (m) { return (Math.random() * 2 - 1) * m; };
-      g.vecs = g.letters.map(function (c, i) { return { dx: ((i / Math.max(1, n - 1)) - .5) * 1100 + R(140), dy: R(260) - 90, r: R(220), s: .15 + Math.random() * .35, d: Math.random() * .3 }; });
-    }
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function explode() {
-      groups.forEach(function (g) {
-        if (!g.el.classList.contains('fxin')) return;
-        if (!g.vecs) seed(g);
-        var r = g.el.getBoundingClientRect(), pp = Math.max(0, Math.min(1, (110 - r.bottom) / (innerHeight * .38)));
-        g.letters.forEach(function (c, i) {
-          var v = g.vecs[i], e = pp === 0 ? 0 : ease(Math.max(0, Math.min(1, (pp - v.d) / (1 - v.d))));
-          if (!e) { if (c.dataset.ex) { c.style.translate = ''; c.style.rotate = ''; c.style.scale = ''; c.style.opacity = ''; c.style.filter = ''; c.dataset.ex = ''; } return; }
-          c.dataset.ex = '1';
-          c.style.translate = (v.dx * e).toFixed(1) + 'px ' + (v.dy * e).toFixed(1) + 'px';
-          c.style.rotate = (v.r * e).toFixed(1) + 'deg';
-          c.style.scale = (1 - (1 - v.s) * e).toFixed(3);
-          c.style.opacity = Math.max(0, 1 - e * 1.08).toFixed(3);
-          c.style.filter = 'blur(' + (e * 7).toFixed(1) + 'px)';
-        });
-      });
-    }
-    function dissolve() {
+    function fadeOut() {
       leavers.forEach(function (el) {
         if (el.classList.contains('rv')) return;
         var r = el.getBoundingClientRect(), lv = Math.max(0, Math.min(1, (innerHeight * .22 - r.bottom) / (innerHeight * .45)));
-        if (lv <= 0) { if (el.dataset.dz) { el.style.opacity = ''; el.style.scale = ''; el.style.filter = ''; el.dataset.dz = ''; } return; }
-        el.dataset.dz = '1'; el.style.opacity = (1 - lv * .9).toFixed(3); el.style.scale = (1 - lv * .1).toFixed(3); el.style.filter = 'blur(' + (lv * 6).toFixed(1) + 'px)';
+        if (lv <= 0) { if (el.dataset.dz) { el.style.opacity = ''; el.dataset.dz = ''; } return; }
+        el.dataset.dz = '1'; el.style.opacity = (1 - lv * .85).toFixed(3);
       });
     }
-    addEventListener('resize', function () { groups.forEach(function (g) { g.vecs = null; }); });
     var lastY = scrollY, vel = 0, rate = 1, ticking = false;
     function frame() {
       ticking = false;
@@ -1136,14 +1105,7 @@
       if (bar) bar.style.transform = 'scaleX(' + Math.min(1, y / max).toFixed(4) + ')';
       if (cue) cue.classList.toggle('hide', y > 60);
       if (!reduce) {
-        explode();
-        dissolve();
-        if (meImg) meImg.style.translate = '0 ' + (Math.min(y, 900) * 0.06).toFixed(1) + 'px';
-        thumbs.forEach(function (im) {
-          var r = im.parentElement.getBoundingClientRect();
-          if (r.bottom < -50 || r.top > innerHeight + 50) return;
-          im.style.translate = '0 ' + (((r.top + r.height / 2) - innerHeight / 2) / innerHeight * -8).toFixed(1) + 'px';
-        });
+        fadeOut();
         vel = y - lastY; lastY = y;
         var target = (vel < 0 ? -1 : 1) * (1 + Math.min(Math.abs(vel) * .35, 7));
         rate += (target - rate) * .12;
