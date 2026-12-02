@@ -56,6 +56,7 @@
   .nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--surface-2); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border: 0; }
   .pill.lime { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+  .rws { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 40px; margin-top: 10px; } .rws div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .rws div:last-child { border-bottom: 0; } .rws b { font-variant-numeric: tabular-nums; }
   .c .pill.vis { align-self: flex-start; margin-top: 4px; }
 
   /* hero title */
@@ -651,9 +652,9 @@
     <article class="item" tabindex="0" role="button" data-p="6" aria-label="Open project overview">
       <div class="no">07</div>
       <div class="th"><img src="assets/covers/optimex.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
-      <div><h3>Optimex Optical</h3><div class="chips"><span class="chip where">Local business</span><span class="chip">Web</span></div></div>
-      <p class="muted">Booking-led website for an optical brand, turning search traffic into appointments.</p>
-      <div class="metric"><b>12%</b><span>Booking rate</span></div>
+      <div><h3>Optimex Opticals</h3><div class="chips"><span class="chip where">Local business</span><span class="chip">Meta Ads</span><span class="chip">Video</span></div></div>
+      <p class="muted">A Meta ad behind a customer testimonial reel for an optical store: 39.8K views, 38.5K reach and 362 interactions.</p>
+      <div class="metric"><b>39.8K</b><span>Reel ad views</span></div>
     </article>
     <article class="item" tabindex="0" role="button" data-p="7" aria-label="Open project overview">
       <div class="no">08</div>
@@ -785,9 +786,9 @@
     { n: 'Shopify Pet Store', where: 'E-commerce', kind: 'Store and paid growth', tags: ['Shopify', 'Ads'], sum: 'Conversion-focused store with a tuned funnel and paid acquisition behind it.',
       res: [['$30K+', 'Monthly'], ['3.2%', 'Conversion'], ['Paid', 'Traffic']], big: [30, 'K+', 'Dollars a month', 0, '$'], series: [14, 20, 26, 40, 38, 54, 62, 70, 82, 100], cl: 'Monthly revenue', cv: '$30K+', imgs: ['assets/petstore.svg'], cap: 'Preview mockup of the storefront. Send real screenshots and I will swap them in.', tag: 'Setup to scale', gauge: 3.2,
       ph: [['Store setup', 0, 32], ['Funnel and CRO', 18, 52], ['Paid ads', 44, 82], ['Scale', 68, 100]], ticks: ['M1', 'M2', 'M3', 'M4', 'M5'], now: 100, lv: true },
-    { n: 'Optimex Optical', where: 'Local business', kind: 'Booking website', tags: ['Web', 'Local search'], sum: 'Booking-led website for an optical brand, turning search traffic into appointments.',
-      res: [['5K+', 'Visitors'], ['12%', 'Booking'], ['Local', 'Search']], big: [12, '%', 'Booking rate', 0, ''], fun: ['5K+ monthly visitors', '12% book'], cl: 'Funnel', cv: '12%', imgs: ['assets/optimex.svg'], cap: 'Preview mockup of the booking page. Send real screenshots and I will swap them in.', tag: 'Site to bookings',
-      ph: [['Site and booking form', 0, 34], ['Local search', 26, 62], ['Launch', 56, 84], ['Tune', 66, 100]], ticks: ['Wk 1', 'Wk 3', 'Wk 5', 'Wk 7'], now: 90 },
+    { n: 'Optimex Opticals', where: 'Local business', kind: 'Meta Ads, testimonial video', tags: ['Meta Ads', 'Video', 'Instagram'], sum: 'A Meta ad behind a customer testimonial reel for an optical store: 39.8K views and 38.5K reach, with 362 interactions.',
+      res: [['39.8K', 'Reel ad views'], ['38.5K', 'Reach'], ['362', 'Interactions']], big: [39.8, 'K', 'Meta ad reel views', 1, ''], imgs: ['assets/optimex/insights.jpg','assets/optimex/dashboard.jpg','assets/optimex/reels.jpg'], cap: 'Instagram insights for the ad (39,794 views, 38,454 reach), the account dashboard (40,979 views in 30 days) and the testimonial reel.',
+      rows: [['Views', '39,794'], ['Reach', '38,454'], ['Interactions', '362'], ['Likes', '319'], ['Shares', '36'], ['Comments', '1'], ['Profile activity', '16']] },
     { n: 'Daily Carousel Engine', where: 'Automation', kind: 'Content automation', tags: ['Claude', 'Social'], sum: 'Social content automation that turns one idea into a ready-to-post carousel every day.',
       res: [['1/day', 'Carousel'], ['Auto', 'Workflow'], ['AI', 'Assisted']], big: [7, '/wk', 'Carousels a week', 0, ''], week: true, cl: 'This week', cv: '7', imgs: ['assets/carousel.svg'], cap: 'Preview mockup of a generated carousel. Send real screenshots and I will swap them in.', tag: 'Prompt to post',
       ph: [['Prompt design', 0, 32], ['Template system', 20, 52], ['Automation', 46, 80], ['Daily posting', 66, 100]], ticks: ['Mon', 'Wed', 'Fri', 'Sun'], now: 100, lv: true },
@@ -806,7 +807,7 @@
     [['hero', 6, 'lime'], ['chart', 6, 'dark', 'line'], ['gallery', 12], ['roadmap', 12, 'white'], ['rating', 4, 'blue'], ['results', 8, 'soft']],
     [['hero', 7, 'blue'], ['big', 5, 'lime'], ['gallery', 12], ['chart', 6, 'white', 'bars'], ['roadmap', 6, 'dark'], ['results', 8, 'soft'], ['date', 4, 'grey']],
     [['hero', 5, 'dark'], ['chart', 4, 'white', 'gauge'], ['big', 3, 'lime'], ['gallery', 12], ['chart', 7, 'blue', 'line'], ['results', 5, 'white'], ['roadmap', 12, 'soft']],
-    [['hero', 7, 'white'], ['chart', 5, 'blue', 'funnel'], ['gallery', 12], ['results', 12, 'dark'], ['roadmap', 7, 'lime'], ['date', 5, 'soft'], ['big', 12, 'grey']],
+    [['hero', 7, 'white'], ['big', 5, 'lime'], ['results', 12, 'dark'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 6, 'lime'], ['chart', 6, 'dark', 'week'], ['gallery', 12], ['roadmap', 12, 'white'], ['results', 6, 'blue'], ['big', 3, 'soft'], ['date', 3, 'grey']],
     [['hero', 7, 'dark'], ['results', 5, 'lime'], ['gallery', 12]],
     [['hero', 7, 'blue'], ['results', 5, 'soft'], ['gallery', 12]],
@@ -918,6 +919,7 @@
     if (t === 'rating') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Play Store rating</div><div class="stars" role="img" aria-label="4.6 out of 5 stars"></div><div class="bigc"><div class="n" style="margin:0"><span data-to="4.6" data-dec="1" data-suf="">0</span><small>/5</small></div></div></div>';
     if (t === 'date') return '<div class="c datep ' + sp + ' ' + col + '"><div class="d">' + no + '</div><div>' + p.where + '</div></div>';
     if (t === 'big') { var b = p.big; return '<div class="c bigc ' + sp + ' ' + col + '"><div class="l"><i><b>\u2605</b></i><span>' + b[2] + '</span></div><div class="n">' + b[4] + '<span data-to="' + b[0] + '" data-dec="' + b[3] + '" data-suf="">0</span><small>' + b[1] + '</small></div></div>'; }
+    if (t === 'rows') return '<div class="c ' + sp + ' ' + col + '"><div class="mono sub">Ad insights</div><h3>Reel ad<br>performance</h3><div class="rws">' + p.rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div></div>';
     if (t === 'gallery') return '<div class="c gal s12 soft"><div class="top"><h3>Project<br>visuals</h3><span class="add">' + (p.imgs.length + 1) + (p.imgs.length ? ' images' : ' image') + '</span></div><div class="gs">' + ['assets/covers/' + COV[cur] + '.jpg'].concat(p.imgs).map(function (u, k) { return '<figure class="gi"><img src="' + u + '" alt="' + p.n + ' visual ' + (k + 1) + '" data-lb="1" loading="lazy" decoding="async"></figure>'; }).join('') + '</div><div class="sub">' + p.cap + '</div></div>';
     return '';
   }
