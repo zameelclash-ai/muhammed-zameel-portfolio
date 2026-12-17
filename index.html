@@ -59,6 +59,21 @@
   .pill svg { flex: none; }
   .pill.lime { background: linear-gradient(#e2f982, #cdec58); color: var(--lime-ink); font-weight: 700; border-color: rgba(20,28,16,.18); box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 1px 2px rgba(0,0,0,.25); }
   .rws { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 40px; margin-top: 10px; } .rws div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .rws div:last-child { border-bottom: 0; } .rws b { font-variant-numeric: tabular-nums; }
+  .perf { display: grid; gap: 14px; padding: 4px 0 6px; }
+  .perf-head { display: grid; gap: 6px; padding: 0 4px; max-width: 62ch; }
+  .perf-head .mono { color: var(--lime-text); }
+  .perf-head h3 { font-size: clamp(22px, 3.4vw, 32px); letter-spacing: -.03em; line-height: 1.1; font-weight: 700; }
+  .perf-head p { color: var(--muted); font-size: 15px; }
+  .perf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .pt { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+  .pt b { font-size: clamp(38px, 5vw, 56px); letter-spacing: -.05em; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pt b small { font-size: .5em; letter-spacing: 0; margin-left: 2px; color: var(--muted); font-weight: 600; }
+  .pt > span { font-size: 15px; line-height: 1.35; }
+  .pt em { margin-top: auto; padding-top: 8px; font-style: normal; font-size: 13px; color: var(--muted); }
+  .pt.hi { background: var(--lime); color: var(--lime-ink); border-color: transparent; }
+  .pt.hi b small, .pt.hi em { color: rgba(20,28,16,.7); }
+  @media (max-width: 900px) { .perf-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .pt { padding: 16px; } .pt > span { font-size: 14px; } }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 4px; }
   .filters .pill[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   .item[hidden] { display: none; }
@@ -478,7 +493,7 @@
       <h2>Muhammed Zameel</h2>
       <p style="max-width:44ch;font-size:17px">I run Meta Ads and video campaigns for local businesses, and I build the websites and apps behind them. Based in Thrissur, Kerala, working with brands in Calicut and the UAE.</p>
       <div>
-        <div class="row" style="margin-bottom:8px"><span>Projects delivered</span><b>10 / 10</b></div>
+        <div class="row" style="margin-bottom:8px"><span>Projects delivered</span><b>12 / 12</b></div>
         <div class="bar"><i></i></div>
       </div>
     </div>
@@ -511,8 +526,8 @@
 
     <div class="stack">
     <div class="card stat">
-      <div class="mono" style="color:var(--muted)">Mandhi Zouk views</div>
-      <div class="num">236<small>K</small></div>
+      <div class="mono" style="color:var(--muted)">All Market views</div>
+      <div class="num">17.9<small>M</small></div>
       <p>Instagram views in 30 days</p>
     </div>
     <div class="card stat">
@@ -543,9 +558,9 @@
     </div>
 
     <div class="c s3 lime ab-stat"><div class="mono">Roles since 2026</div><div class="num"><span data-to="4" data-dec="0">0</span></div><p>Marketing Lead, Freelance, Agency Contract, Intern</p></div>
-    <div class="c s3 blue ab-stat"><div class="mono">Projects</div><div class="num"><span data-to="10" data-dec="0">0</span></div><p>Marketing, web and product projects</p></div>
+    <div class="c s3 blue ab-stat"><div class="mono">Projects</div><div class="num"><span data-to="12" data-dec="0">0</span></div><p>Marketing, web and product projects</p></div>
     <div class="c s3 white ab-stat"><div class="mono">Languages</div><div class="num"><span data-to="4" data-dec="0">0</span></div><p>English, Arabic, Hindi, Malayalam</p></div>
-    <div class="c s3 soft ab-stat"><div class="mono">Instagram views</div><div class="num"><span data-to="236" data-dec="0">0</span><small>K</small></div><p>Mandhi Zouk, last 30 days</p></div>
+    <div class="c s3 soft ab-stat"><div class="mono">Instagram views</div><div class="num"><span data-to="17.9" data-dec="1">0</span><small>M</small></div><p>All Market Hypermarket, 30 days</p></div>
 
     <div class="c s7 white">
       <div class="top"><h3>Experience</h3><span class="add">2026 to now</span></div>
@@ -591,6 +606,20 @@
     <p>Marketing campaigns, websites and apps I have worked on. Tap a project to see what I did and the results.</p>
   </div>
 
+  <section class="perf" aria-label="Performance marketing results">
+    <div class="perf-head">
+      <span class="mono">Performance marketing</span>
+      <h3>Results from my Instagram and Meta Ads work</h3>
+      <p>Numbers come straight from Instagram Insights, 2 Nov to 1 Dec. Open a project below to see the screenshots.</p>
+    </div>
+    <div class="perf-grid">
+      <div class="pt hi"><b><span data-to="17.9" data-dec="1">0</span><small>M</small></b><span>Instagram views in 30 days</span><em>All Market Hypermarket, Bangalore</em></div>
+      <div class="pt"><b><span data-to="1.06" data-dec="2">0</span><small>M</small></b><span>Interactions in 30 days</span><em>All Market Hypermarket</em></div>
+      <div class="pt"><b><span data-to="396" data-dec="0">0</span><small>K</small></b><span>Views in 30 days, 84% from non-followers</span><em>BT Club, Calicut</em></div>
+      <div class="pt"><b><span data-to="39.8" data-dec="1">0</span><small>K</small></b><span>Views on a Meta ad reel</span><em>Optimex Opticals</em></div>
+    </div>
+  </section>
+
   <div class="filters" id="filters" role="group" aria-label="Filter projects">
     <button class="pill" data-f="all" aria-pressed="true">All projects</button>
     <button class="pill" data-f="m" aria-pressed="false">Marketing</button>
@@ -600,76 +629,90 @@
   <section class="work">
     <article class="item" tabindex="0" role="button" data-p="0" data-cat="m" aria-label="Open project overview">
       <div class="no">01</div>
+      <div class="th"><img src="assets/covers/allmarket.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+      <div><h3>All Market Hypermarket</h3><div class="chips"><span class="chip where">Bangalore</span><span class="chip">Instagram</span><span class="chip">Reels</span></div></div>
+      <p class="muted">Instagram growth for a Bangalore hypermarket: offers, store reels and creatives, with 17.9M views and over 1M interactions in 30 days.</p>
+      <div class="metric"><b>17.9M</b><span>Views, 30 days</span></div>
+    </article>
+    <article class="item" tabindex="0" role="button" data-p="1" data-cat="m" aria-label="Open project overview">
+      <div class="no">02</div>
+      <div class="th"><img src="assets/covers/btclub.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+      <div><h3>BT Club</h3><div class="chips"><span class="chip where">Calicut</span><span class="chip">Instagram</span><span class="chip">Reels</span></div></div>
+      <p class="muted">Instagram marketing for a Calicut auto hub: 396K views in 30 days, 84% from people who did not follow the account.</p>
+      <div class="metric"><b>396K</b><span>Views, 30 days</span></div>
+    </article>
+    <article class="item" tabindex="0" role="button" data-p="2" data-cat="m" aria-label="Open project overview">
+      <div class="no">03</div>
       <div class="th"><img src="assets/covers/optimex.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Optimex Opticals</h3><div class="chips"><span class="chip where">Local business</span><span class="chip">Meta Ads</span><span class="chip">Video</span></div></div>
       <p class="muted">A Meta ad behind a customer testimonial reel for an optical store: 39.8K views, 38.5K reach and 362 interactions.</p>
       <div class="metric"><b>39.8K</b><span>Reel ad views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="1" data-cat="m" aria-label="Open project overview">
-      <div class="no">02</div>
+    <article class="item" tabindex="0" role="button" data-p="3" data-cat="m" aria-label="Open project overview">
+      <div class="no">04</div>
       <div class="th"><img src="assets/covers/theotherside.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>The Other Side</h3><div class="chips"><span class="chip where">My own agency</span><span class="chip">Brand</span><span class="chip">Web</span></div></div>
       <p class="muted">My storytelling and digital marketing studio: identity, website and social creatives for brands that refuse to look like everybody else.</p>
       <div class="metric"><b>29.3K</b><span>Account views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="2" data-cat="w" aria-label="Open project overview">
-      <div class="no">03</div>
+    <article class="item" tabindex="0" role="button" data-p="4" data-cat="w" aria-label="Open project overview">
+      <div class="no">05</div>
       <div class="th"><img src="assets/covers/petstore.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>I Love My Pet Store</h3><div class="chips"><span class="chip where">Shopify store, Australia</span><span class="chip">Shopify</span><span class="chip">Instagram</span></div></div>
       <p class="muted">A Shopify store for dog and cat products, shipping across Australia, with offers, collections and an Instagram reels channel.</p>
       <div class="metric"><b>647</b><span>IG followers</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="3" data-cat="m" aria-label="Open project overview">
-      <div class="no">04</div>
+    <article class="item" tabindex="0" role="button" data-p="5" data-cat="m" aria-label="Open project overview">
+      <div class="no">06</div>
       <div class="th"><img src="assets/covers/chaya.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Chaya Restaurant</h3><div class="chips"><span class="chip where">Victox Freelance Agency, Calicut</span><span class="chip">Video</span><span class="chip">Social</span></div></div>
       <p class="muted">Video and social campaigns built around storytelling, lifting engagement and bringing people through the door.</p>
       <div class="metric"><b>+40%</b><span>Footfall</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="4" data-cat="m" aria-label="Open project overview">
-      <div class="no">05</div>
+    <article class="item" tabindex="0" role="button" data-p="6" data-cat="m" aria-label="Open project overview">
+      <div class="no">07</div>
       <div class="th"><img src="assets/covers/mandhi.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Mandhi Zouk</h3><div class="chips"><span class="chip where">Victox Freelance Agency, Calicut</span><span class="chip">Meta Ads</span><span class="chip">Analytics</span></div></div>
       <p class="muted">Multi-channel performance campaign with full analytics reporting and tight audience targeting.</p>
       <div class="metric"><b>236K</b><span>IG views</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="5" data-cat="w" aria-label="Open project overview">
-      <div class="no">06</div>
+    <article class="item" tabindex="0" role="button" data-p="7" data-cat="w" aria-label="Open project overview">
+      <div class="no">08</div>
       <div class="th"><img src="assets/covers/navodaya.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Navodaya Hospital</h3><div class="chips"><span class="chip where">Pazhayannur</span><span class="chip">Web</span><span class="chip">WhatsApp booking</span></div></div>
       <p class="muted">Hospital website with four-step WhatsApp appointment booking and a custom editing setup the team runs themselves.</p>
       <div class="metric"><b>Live</b><span>Website</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="6" data-cat="w" aria-label="Open project overview">
-      <div class="no">07</div>
+    <article class="item" tabindex="0" role="button" data-p="8" data-cat="w" aria-label="Open project overview">
+      <div class="no">09</div>
       <div class="th"><img src="assets/covers/carousel.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Daily Poster Automation</h3><div class="chips"><span class="chip where">Optimex Opticals</span><span class="chip">Automation</span><span class="chip">Claude</span></div></div>
       <p class="muted">An automated system that turns an eye-health idea into a branded poster or carousel every day for Optimex Opticals.</p>
       <div class="metric"><b>1/day</b><span>Auto posts</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="7" data-cat="w" aria-label="Open project overview">
-      <div class="no">08</div>
+    <article class="item" tabindex="0" role="button" data-p="9" data-cat="w" aria-label="Open project overview">
+      <div class="no">10</div>
       <div class="th"><img src="assets/covers/zeko.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>ZEKO</h3><div class="chips"><span class="chip where">UAE</span><span class="chip">Web</span><span class="chip">Branding</span></div></div>
       <p class="muted">Premium painting and construction solutions brand with a clean product catalog across four categories.</p>
       <div class="metric"><b>100%</b><span>Responsive</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="8" data-cat="w" aria-label="Open project overview">
-      <div class="no">09</div>
+    <article class="item" tabindex="0" role="button" data-p="10" data-cat="w" aria-label="Open project overview">
+      <div class="no">11</div>
       <div class="th"><img src="assets/covers/smartgold.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Smart Gold</h3><div class="chips"><span class="chip where">Android app</span><span class="chip">Live rates</span></div></div>
       <p class="muted">Real-time gold tracking with 1-second live updates, charts, alerts and portfolio tracking.</p>
       <div class="metric"><b>2K+</b><span>Installs</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="9" data-cat="w" aria-label="Open project overview">
-      <div class="no">10</div>
+    <article class="item" tabindex="0" role="button" data-p="11" data-cat="w" aria-label="Open project overview">
+      <div class="no">12</div>
       <div class="th"><img src="assets/covers/auditoriumhub.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>AuditoriumHub</h3><div class="chips"><span class="chip where">Marketplace</span><span class="chip">Full-stack</span></div></div>
       <p class="muted">Venue booking platform connecting organisers with auditoriums, payments included.</p>
       <div class="metric"><b>₹50L+</b><span>Transactions</span></div>
     </article>
-    <article class="item" tabindex="0" role="button" data-p="10" data-cat="u" aria-label="Open project overview">
-      <div class="no">11</div>
+    <article class="item" tabindex="0" role="button" data-p="12" data-cat="u" aria-label="Open project overview">
+      <div class="no">13</div>
       <div class="th"><img src="assets/covers/hue.jpg" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
       <div><h3>Hue.</h3><div class="chips"><span class="chip where">Upcoming</span><span class="chip">In development</span></div></div>
       <p class="muted">A new project in the works. Details and launch coming soon.</p>
@@ -758,6 +801,21 @@
 </script>
 <script>
 (function () {
+  /* count-up for the results strip */
+  var els = [].slice.call(document.querySelectorAll('.perf [data-to]')); if (!els.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el) {
+    var to = parseFloat(el.dataset.to), dec = +el.dataset.dec, t0 = performance.now();
+    if (reduce) { el.textContent = to.toFixed(dec); return; }
+    (function step(t) { var k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.textContent = (+e.dataset.to).toFixed(+e.dataset.dec); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } }); }, { threshold: .4 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
   /* project filter */
   var box = document.getElementById('filters'); if (!box) return;
   var items = [].slice.call(document.querySelectorAll('.work > .item'));
@@ -771,6 +829,10 @@
 </script>
 <script>
   var P = [
+    { n: 'All Market Hypermarket', where: 'Bangalore', kind: 'Social media, performance reach', tags: ['Instagram', 'Reels', 'Retail'], sum: 'Instagram growth for a hypermarket in Bangalore (Orion Uptown Mall, Hoskote): offers, store reels and campaign creatives. 17.9M views and over 1M interactions in 30 days.',
+      res: [['17.9M', 'Views, 30 days'], ['1.06M', 'Interactions'], ['41.4K', 'Followers']], big: [17.9, 'M', 'Instagram views, 30 days', 1, ''], rl: 'Instagram Insights, 2 Nov to 1 Dec', rt: 'Account<br>performance', rows: [['Views', '17,852,628'], ['Viewers', '12,209,294'], ['Interactions', '1,061,612'], ['Net followers', '+1,764'], ['New followers', '3.9K'], ['Profile visits', '59K'], ['Reel views', '18M'], ['Content shared', '36']], imgs: ['assets/allmarket/overview.jpg','assets/allmarket/content-type.jpg','assets/allmarket/interactions.jpg'], cap: 'Instagram profile and Insights for the 30 days from 2 Nov to 1 Dec: views, interactions, content type and profile activity.' },
+    { n: 'BT Club', where: 'Calicut', kind: 'Social media, auto services', tags: ['Instagram', 'Reels', 'Local business'], sum: 'Instagram marketing for an auto hub in Calicut offering PPF, coatings, detailing, tyres, car wash and more. 396K views in 30 days, 84% of them from people who did not follow the account.',
+      res: [['396K', 'Views, 30 days'], ['84%', 'Non-followers'], ['18.9K', 'Interactions']], big: [396, 'K', 'Instagram views, 30 days', 0, ''], rl: 'Instagram Insights, 2 Nov to 1 Dec', rt: 'Account<br>performance', rows: [['Views', '396,351'], ['Interactions', '18,888'], ['Net followers', '+197'], ['New followers', '288'], ['Views from non-followers', '84%'], ['Profile visits', '6.1K'], ['Bio link taps', '44'], ['Address taps', '19']], imgs: ['assets/btclub/overview.jpg','assets/btclub/activity.jpg'], cap: 'Instagram profile and Insights for the 30 days from 2 Nov to 1 Dec: views, interactions, reach split and profile activity.' },
     { n: 'Optimex Opticals', where: 'Local business', kind: 'Meta Ads, testimonial video', tags: ['Meta Ads', 'Video', 'Instagram'], sum: 'A Meta ad behind a customer testimonial reel for an optical store: 39.8K views and 38.5K reach, with 362 interactions.',
       res: [['39.8K', 'Reel ad views'], ['38.5K', 'Reach'], ['362', 'Interactions']], big: [39.8, 'K', 'Meta ad reel views', 1, ''], imgs: ['assets/optimex/insights.jpg','assets/optimex/dashboard.jpg','assets/optimex/reels.jpg'], cap: 'Instagram insights for the ad (39,794 views, 38,454 reach), the account dashboard (40,979 views in 30 days) and the testimonial reel.',
       rows: [['Views', '39,794'], ['Reach', '38,454'], ['Interactions', '362'], ['Likes', '319'], ['Shares', '36'], ['Comments', '1'], ['Profile activity', '16']] },
@@ -801,8 +863,10 @@
     { n: 'Hue.', where: 'Upcoming project', kind: 'In development', tags: ['Coming soon'], sum: 'A new project in the works. Details and launch coming soon.',
       res: [['Soon', 'Launch']], imgs: [], cap: 'Hue. logo. More to be revealed.', up: true }
   ];
-  var COV = ['optimex', 'theotherside', 'petstore', 'chaya', 'mandhi', 'navodaya', 'carousel', 'zeko', 'smartgold', 'auditoriumhub', 'hue'];
+  var COV = ['allmarket', 'btclub', 'optimex', 'theotherside', 'petstore', 'chaya', 'mandhi', 'navodaya', 'carousel', 'zeko', 'smartgold', 'auditoriumhub', 'hue'];
   var CFG = [
+    [['hero', 7, 'dark'], ['big', 5, 'lime'], ['results', 12, 'soft'], ['rows', 12, 'white'], ['gallery', 12]],
+    [['hero', 7, 'blue'], ['big', 5, 'lime'], ['results', 12, 'dark'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 7, 'white'], ['big', 5, 'lime'], ['results', 12, 'dark'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 7, 'dark'], ['results', 5, 'lime'], ['rows', 12, 'soft'], ['gallery', 12]],
     [['hero', 7, 'dark'], ['big', 5, 'lime'], ['results', 12, 'white'], ['rows', 12, 'soft'], ['gallery', 12]],
@@ -1067,7 +1131,7 @@
     /* reveal on scroll */
     if (!reduce && 'IntersectionObserver' in window) {
       html.classList.add('rv-on');
-      var count = new Map(), sel = '.section-head, .work > .item, .ab-grid > *, .tk-grid > *, .contact';
+      var count = new Map(), sel = '.section-head, .perf, .work > .item, .ab-grid > *, .tk-grid > *, .contact';
       var io3 = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
           if (!en.isIntersecting) return;
